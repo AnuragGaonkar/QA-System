@@ -1,0 +1,70 @@
+.policy-input-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  border: 1px solid #e5e7eb;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-label {
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #374151;
+}
+
+.input-icon {
+  color: #2563eb;
+}
+
+.styled-select,
+.styled-file,
+.styled-textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  transition: border 0.2s, box-shadow 0.2s;
+  background: #f9fafb;
+}
+
+.styled-select:focus,
+.styled-file:focus,
+.styled-textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  outline: none;
+  background: #fff;
+}
+
+.styled-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.submit-btn {
+  background: #2563eb;
+  color: #fff;
+  font-weight: 500;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.2s;
+}
+
+.submit-btn:hover {
+  background: #1e40af;
+}
