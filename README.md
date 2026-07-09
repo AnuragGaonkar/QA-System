@@ -1,70 +1,95 @@
-# Getting Started with Create React App
+# QA-System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A document-based Question Answering (QA) system that uses a **Retrieval-Augmented Generation (RAG)** architecture to extract precise, context-aware answers from multi-document corpora. Built as an NLP mini-project, the system is inspired by recent research on RAG-based document QA and adapts it for local, privacy-focused deployment.
 
-## Available Scripts
+## Overview
 
-In the project directory, you can run:
+Traditional QA systems either rely on manual, error-prone document processing or on large language models that hallucinate answers when they lack grounding context. This project solves that problem by combining a **retrieval mechanism** with a **generative model**: relevant chunks of your documents are retrieved via semantic search and fed to an LLM, which then generates an accurate, grounded response.
 
-### `npm start`
+**Objective:** Multi-document research paper / QA assistance system
+**Approach:** RAG-based architecture (retrieval → augmentation → generation)
+**Model:** Ollama mini LLM (local deployment)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## How It Works
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. **Document Processing** — PDFs/documents are uploaded and split into text chunks, which are converted into embeddings.
+2. **Vector Storage** — Embeddings are stored in a FAISS vector database for fast similarity search.
+3. **Query Processing** — A user's question is embedded and compared against stored document embeddings via semantic search.
+4. **Context Retrieval** — The most relevant chunks are retrieved and ranked.
+5. **Answer Generation** — The retrieved context is passed to an LLM, which generates a natural-language, context-grounded answer.
 
-### `npm test`
+## Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Layer | Technology |
+|---|---|
+| Frontend | React (Create React App) |
+| Backend | Python |
+| LLM | Ollama (local deployment) |
+| Vector Database | FAISS |
+| Orchestration | LangChain |
 
-### `npm run build`
+## Project Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+QA-System/
+├── backend/        # Python backend: document processing, embeddings, retrieval, LLM integration
+├── public/          # Static frontend assets
+├── src/             # React frontend source code
+├── .vscode/         # Editor configuration
+├── package.json     # Frontend dependencies and scripts
+└── README.md
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Getting Started
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Prerequisites
 
-### `npm run eject`
+- Node.js and npm
+- Python 3.9+
+- [Ollama](https://ollama.com) installed and running locally
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Frontend Setup
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm install
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+This runs the React app in development mode at [http://localhost:3000](http://localhost:3000).
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Backend Setup
 
-## Learn More
+```bash
+cd backend
+pip install -r requirements.txt
+python app.py
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+> Make sure Ollama is running locally and the required model is pulled before starting the backend, e.g.:
+> ```bash
+> ollama pull <model-name>
+> ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Key Features
 
-### Code Splitting
+- **Hybrid retrieval + generation architecture** that minimizes hallucinated answers
+- **Semantic search** over document embeddings using cosine similarity
+- **Chunking strategy** optimized for context preservation
+- **Local, privacy-focused deployment** via Ollama instead of cloud-based LLM APIs
+- **Multi-document support** for answering questions across an entire corpus, not just a single file
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Design Trade-offs
 
-### Analyzing the Bundle Size
+This project adapts ideas from cloud-based RAG implementations (e.g., using GPT-3.5-turbo) to a **local, resource-efficient** setup using a smaller Ollama model. This trades some raw performance for privacy, cost-efficiency, and offline usability.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Future Enhancements
 
-### Making a Progressive Web App
+- Real-time document processing
+- Multi-modal document support (images, tables)
+- Continuous learning from user feedback
+- Deeper integration with research workflows
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-### Advanced Configuration
+## Acknowledgements
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project's RAG architecture is inspired by *"Retrieval-Augmented Generation Approach: Document Question Answering using Large Language Model"* (Muludi et al., 2024, Darmajaya Informatics and Business Institute).
